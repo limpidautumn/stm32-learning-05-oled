@@ -30,7 +30,7 @@ public:
     case StateEnum::FallingEdgeDebouncing:
       if (pinState == GPIO_PIN_SET)
         state.enter(StateEnum::High);
-      else if (state.timeElapsed() < debounceDuration)
+      else if (state.timeElapsed() >= debounceDuration)
         fire(true), state.enter(StateEnum::Low);
       // Hook A
       break;
@@ -41,7 +41,7 @@ public:
     case StateEnum::RisingEdgeDebouncing:
       if (pinState == GPIO_PIN_RESET)
         state.enter(StateEnum::Low);
-      else if (state.timeElapsed() < debounceDuration)
+      else if (state.timeElapsed() >= debounceDuration)
         fire(false), state.enter(StateEnum::High);
       // Hook B
       break;
